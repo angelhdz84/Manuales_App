@@ -1,0 +1,9 @@
+{
+  "name": "barberia-norte",
+  "version": "0.9.0",
+  "description": "Agenda y clientes para barberías pequeñas",
+  "private": true,
+  "scripts": {
+    "start": "npx serve app"
+  }
+}

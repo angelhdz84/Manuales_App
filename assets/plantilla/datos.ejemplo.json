@@ -1,0 +1,99 @@
+{
+  "app": {
+    "nombre": "Nombre de la app",
+    "tagline": "Frase corta con el beneficio principal",
+    "descripcion_corta": "Una línea que explique qué hace la app para el video.",
+    "descripcion": "Párrafo breve con lo que resuelve la app y para quién. Sin superlativos ni promesas no verificadas.",
+    "version": "1.0.0",
+    "plataforma": "Android",
+    "categoria": "Categoría de la app",
+    "color": {
+      "acento": "#0e6b5c",
+      "fondo": "#f5f1e8",
+      "tinta": "#1c1b18"
+    },
+    "logo": {
+      "texto": "NA",
+      "imagen": ""
+    }
+  },
+  "comercial": {
+    "problema": "Describe el dolor concreto del cliente en presente, como lo diría él mismo.",
+    "publico": "A quién le habla la app: tipo de negocio, tamaño, contexto y hábito actual.",
+    "propuesta_valor": "Verbo + resultado + diferenciador en una o dos frases.",
+    "elevator_pitch": "Nombre de la app es la app que ayuda a [público] a [resultado] sin [fricción].",
+    "posicionamiento": {
+      "para": "Segmento concreto.",
+      "que_es": "Categoría que el cliente ya entiende.",
+      "que_hace": "Resultado principal.",
+      "a_diferencia_de": "Alternativa real: cuaderno, planilla, agenda genérica.",
+      "prueba": "Evidencia disponible: demo, captura o dato. Si no existe, deja vacío."
+    },
+    "beneficios": [
+      { "titulo": "Beneficio en palabras del cliente", "texto": "Una frase que explique cómo se logra." }
+    ],
+    "diferenciadores": [
+      "Qué hace la app que la alternativa no hace."
+    ],
+    "funciones": [
+      {
+        "titulo": "Nombre de la función",
+        "texto": "Qué hace en una frase, sin tecnicismos.",
+        "captura": "01-pantalla.png",
+        "alt": "Descripción de la pantalla y lo que se ve en ella",
+        "icono": "route"
+      }
+    ],
+    "como_funciona": [
+      { "titulo": "Paso 1", "texto": "Qué hace el usuario primero." },
+      { "titulo": "Paso 2", "texto": "Qué hace después." },
+      { "titulo": "Paso 3", "texto": "Qué obtiene al final." }
+    ],
+    "precio": {
+      "plan": "Plan",
+      "importe": "$0",
+      "periodo": "por mes",
+      "nota": "Prueba, IVA o permanencia. Si no está confirmado, deja el precio vacío.",
+      "incluye": ["Qué incluye el plan", "Segundo elemento incluido"]
+    },
+    "guion_demo": [
+      { "paso": "Función 1", "que_decir": "Qué decir mientras se muestra la captura 01-pantalla.png.", "captura": "01-pantalla.png" }
+    ],
+    "objeciones": [
+      { "objecion": "Frase con la que el cliente frena la venta.", "respuesta": "Respuesta breve, concreta y sin defensiva." }
+    ],
+    "preguntas_frecuentes": [
+      { "pregunta": "¿Pregunta frecuente?", "respuesta": "Respuesta corta y verificable." }
+    ],
+    "textos": {
+      "whatsapp": "Hola [nombre], soy [vendedor] de [empresa]. Le escribo porque [beneficio concreto]. ¿Le sirve una demo de 10 minutos esta semana?",
+      "email": "Asunto: [Beneficio principal]\n\nHola [nombre]:\n\n[Cuerpo breve con el problema, la propuesta y una pregunta de cierre].\n\nSaludos,\n[vendedor]",
+      "redes": "Una o dos frases con el beneficio y una llamada a la acción."
+    }
+  },
+  "capturas": [
+    {
+      "archivo": "01-pantalla.png",
+      "titulo": "Nombre de la pantalla",
+      "texto": "Qué se ve en la captura.",
+      "alt": "Descripción de la pantalla para lectores de pantalla"
+    }
+  ],
+  "apk": {
+    "url": "https://dominio-publico.example/ruta/app.apk",
+    "version": "1.0.0",
+    "nota": "Si el APK es de ejemplo o de terceros, dilo aquí. Si no, deja la nota vacía."
+  },
+  "contacto": {
+    "empresa": "Empresa",
+    "persona": "Nombre y apellido",
+    "cargo": "Cargo",
+    "telefono": "+00 000 000 000",
+    "email": "ventas@dominio.example",
+    "web": "https://dominio.example"
+  },
+  "marca": {
+    "autor": "Equipo comercial",
+    "anio": "2026"
+  }
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbería Norte</title>
+<style>
+  :root { --acento:#7a3b1d; --fondo:#f6f0e4; --tinta:#1f1a15; --suave:#e7ddcb; --ok:#2f6b3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:#d9d2c4; color:var(--tinta); display:flex; justify-content:center; }
+  .app { width: 100%; max-width: 420px; min-height: 100vh; background: var(--fondo); display:flex; flex-direction:column; }
+  header { padding: 26px 20px 14px; }
+  .eyebrow { margin:0; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:#7d6d5c; }
+  h1 { margin: 4px 0 2px; font-size: 1.55rem; letter-spacing:-.02em; }
+  header p { margin:0; color:#6b5d4e; font-size:.9rem; }
+  main { padding: 4px 16px 96px; flex:1; }
+  .panel { display:none; }
+  .panel.activo { display:block; }
+  .card { background:#fffdf8; border:1px solid var(--suave); border-radius:16px; padding:14px; margin-bottom:12px; box-shadow: 0 10px 26px -22px rgba(31,26,21,.5); }
+  .fila { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .hora { font-variant-numeric: tabular-nums; font-weight:700; font-size:.95rem; }
+  .nombre { font-weight:650; }
+  .sub { color:#6b5d4e; font-size:.82rem; margin-top:2px; }
+  .estado { display:inline-block; margin-top:8px; padding:4px 10px; border-radius:999px; font-size:.72rem; font-weight:650; background:#f0e4cf; color:#6a4a1e; }
+  .estado.en { background:#e3ecdd; color:#2f5a35; }
+  .estado.cobrado { background:#dcebe0; color:var(--ok); }
+  .total { display:flex; justify-content:space-between; align-items:center; margin: 2px 2px 16px; padding: 12px 14px; background: var(--tinta); color:#fff8ee; border-radius: 14px; }
+  .total strong { font-size:1.2rem; }
+  .cliente { display:flex; gap:12px; align-items:center; }
+  .avatar { width:40px; height:40px; border-radius:50%; background:#e9dcc6; color:#6a3d22; display:grid; place-items:center; font-weight:700; flex:none; }
+  .servicio { display:flex; justify-content:space-between; align-items:center; }
+  .precio { font-weight:700; }
+  .nota { font-size:.78rem; color:#7d6d5c; margin: 6px 0 0; }
+  nav { position:fixed; bottom:0; width:100%; max-width:420px; background:#fffdf8; border-top:1px solid var(--suave); display:flex; padding: 8px 6px 10px; }
+  nav button { flex:1; border:0; background:none; padding:8px 4px; border-radius:10px; font: inherit; font-size:.78rem; color:#6b5d4e; cursor:pointer; }
+  nav button.activo { background: var(--acento); color:#fff; font-weight:650; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <p class="eyebrow">Barbería Norte</p>
+    <h1 id="titulo">Hoy · viernes 27</h1>
+    <p id="subtitulo">5 citas agendadas · 2 cobradas</p>
+  </header>
+  <main>
+    <div class="total"><span>Total de la mañana</span><strong>$185.000</strong></div>
+
+    <section class="panel activo" data-panel="agenda" aria-label="Agenda">
+      <article class="card fila">
+        <div><div class="hora">9:00</div><div class="nombre">Mateo Ruiz</div><div class="sub">Corte clásico · 30 min</div></div>
+        <span class="estado cobrado">Cobrado</span>
+      </article>
+      <article class="card fila">
+        <div><div class="hora">9:45</div><div class="nombre">Lucas Prado</div><div class="sub">Corte + barba · 45 min</div></div>
+        <span class="estado cobrado">Cobrado</span>
+      </article>
+      <article class="card fila">
+        <div><div class="hora">10:30</div><div class="nombre">Diego Salas</div><div class="sub">Barba · 20 min</div></div>
+        <span class="estado en">En silla</span>
+      </article>
+      <article class="card fila">
+        <div><div class="hora">11:15</div><div class="nombre">Andrés Molina</div><div class="sub">Corte clásico · 30 min</div></div>
+        <span class="estado">Pendiente</span>
+      </article>
+      <article class="card fila">
+        <div><div class="hora">12:00</div><div class="nombre">Iván Castro</div><div class="sub">Corte + barba · 45 min</div></div>
+        <span class="estado">Pendiente</span>
+      </article>
+    </section>
+
+    <section class="panel" data-panel="clientes" aria-label="Clientes">
+      <div class="card cliente"><div class="avatar">MR</div><div><div class="nombre">Mateo Ruiz</div><div class="sub">Última visita: hoy · Corte clásico</div></div></div>
+      <div class="card cliente"><div class="avatar">LP</div><div><div class="nombre">Lucas Prado</div><div class="sub">Última visita: hoy · Corte + barba</div></div></div>
+      <div class="card cliente"><div class="avatar">DS</div><div><div class="nombre">Diego Salas</div><div class="sub">Última visita: hace 21 días · Barba</div></div></div>
+      <div class="card cliente"><div class="avatar">AM</div><div><div class="nombre">Andrés Molina</div><div class="sub">Última visita: hace 14 días · Corte clásico</div></div></div>
+      <p class="nota">Notas guardadas por cliente: preferencia de máquina, alergias y bebida habitual.</p>
+    </section>
+
+    <section class="panel" data-panel="servicios" aria-label="Servicios">
+      <article class="card servicio"><div><div class="nombre">Corte clásico</div><div class="sub">30 min · tijera o máquina</div></div><span class="precio">$28.000</span></article>
+      <article class="card servicio"><div><div class="nombre">Corte + barba</div><div class="sub">45 min · combo</div></div><span class="precio">$42.000</span></article>
+      <article class="card servicio"><div><div class="nombre">Barba</div><div class="sub">20 min · perfilado</div></div><span class="precio">$19.000</span></article>
+      <p class="nota">Los precios son del servicio de barbería, no de la app.</p>
+    </section>
+  </main>
+  <nav aria-label="Secciones">
+    <button type="button" class="activo" data-tab="agenda">Agenda</button>
+    <button type="button" data-tab="clientes">Clientes</button>
+    <button type="button" data-tab="servicios">Servicios</button>
+  </nav>
+</div>
+<script>
+  const titulos = { agenda: ['Hoy · viernes 27', '5 citas agendadas · 2 cobradas'], clientes: ['Clientes', '4 fichas guardadas'], servicios: ['Servicios', '3 servicios activos'] };
+  document.querySelectorAll('[data-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('activo', b === btn));
+      document.querySelectorAll('[data-panel]').forEach(p => p.classList.toggle('activo', p.dataset.panel === btn.dataset.tab));
+      document.getElementById('titulo').textContent = titulos[btn.dataset.tab][0];
+      document.getElementById('subtitulo').textContent = titulos[btn.dataset.tab][1];
+    });
+  });
+</script>
+</body>
+</html>

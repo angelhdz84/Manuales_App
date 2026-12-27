@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video comercial</title>
+<style>
+  :root {
+    --acento: #0e6b5c;
+    --acento-texto: #ffffff;
+    --acento-suave: #e7f1ee;
+    --fondo: #f6f4ef;
+    --superficie: #ffffff;
+    --tinta: #1c1b18;
+    --tinta-2: #55524b;
+    --tinta-3: #7a766d;
+    --linea: rgba(28, 27, 24, 0.12);
+    --sombra: 0 40px 90px -40px rgba(28, 27, 24, 0.45), 0 4px 14px rgba(28, 27, 24, 0.06);
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    --dur: 12s;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--fondo); }
+  body { font-family: var(--sans); color: var(--tinta); -webkit-font-smoothing: antialiased; }
+  h1, h2, p { margin: 0; }
+  img { display: block; }
+
+  .stage { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: var(--fondo); }
+  .halo { position: absolute; border-radius: 50%; background: var(--acento-suave); }
+
+  .kicker { display: flex; align-items: center; gap: 16px; font-family: var(--mono); color: var(--tinta-2); letter-spacing: 0.01em; }
+  .kicker::before { content: ""; height: 4px; background: var(--acento); border-radius: 4px; flex: none; }
+
+  .intro h1 { font-weight: 650; letter-spacing: -0.035em; line-height: 1.02; text-wrap: balance; }
+  .intro .sub { color: var(--tinta-2); line-height: 1.35; max-width: 34ch; }
+
+  .device {
+    position: absolute;
+    background: var(--tinta);
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    box-shadow: var(--sombra);
+    overflow: hidden;
+    z-index: 2;
+  }
+  .device .screen { position: relative; width: 100%; height: 100%; overflow: hidden; background: #f5f1e8; }
+  .device .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; will-change: transform, opacity; }
+
+  .cap {
+    position: absolute;
+    background: var(--superficie);
+    border: 1px solid var(--linea);
+    box-shadow: var(--sombra);
+    z-index: 3;
+  }
+  .cap .num { font-family: var(--mono); color: var(--acento); margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+  .cap .num::after { content: ""; width: 34px; height: 2px; background: var(--acento); border-radius: 2px; }
+  .cap h2 { font-weight: 650; letter-spacing: -0.025em; line-height: 1.1; }
+  .cap p { color: var(--tinta-2); line-height: 1.4; }
+
+  .end { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+  .end h2 { font-weight: 650; letter-spacing: -0.035em; line-height: 1.02; }
+  .end .end-name { font-weight: 600; color: var(--tinta); }
+  .end .end-tag { color: var(--tinta-2); line-height: 1.4; }
+  .end .end-url { font-family: var(--mono); color: var(--tinta-3); overflow-wrap: anywhere; }
+  .qr-card { background: var(--superficie); border: 1px solid var(--linea); box-shadow: var(--sombra); }
+  .qr-card img { width: 100%; height: 100%; border-radius: 8px; }
+  .qr-label { font-family: var(--mono); color: var(--tinta-3); text-align: center; }
+
+  /* ============ Animaciones (timeline = % de --dur) ============ */
+  .anim { animation-duration: var(--dur); animation-timing-function: var(--ease); animation-fill-mode: both; animation-play-state: paused; }
+  body.play .anim { animation-play-state: running; }
+
+  .intro .anim { animation-name: introLife; }
+  @keyframes introLife {
+    0%   { opacity: 0; transform: translateY(28px); }
+    4%   { opacity: 1; transform: translateY(0); }
+    19.5% { opacity: 1; transform: translateY(0); }
+    22.5% { opacity: 0; transform: translateY(-18px); }
+    100% { opacity: 0; transform: translateY(-18px); }
+  }
+
+  .device { animation-name: deviceLife; }
+  @keyframes deviceLife {
+    0%   { opacity: 0; transform: translateY(56px) scale(0.97); }
+    5.5% { opacity: 1; transform: translateY(0) scale(1); }
+    71%  { opacity: 1; transform: translateY(0) scale(1); }
+    74%  { opacity: 0; transform: translateY(26px) scale(0.97); }
+    100% { opacity: 0; transform: translateY(26px) scale(0.97); }
+  }
+
+  .shot-1 { animation-name: shotA; }
+  .shot-2 { animation-name: shotB; }
+  .shot-3 { animation-name: shotC; }
+  @keyframes shotA {
+    0%, 39.5% { opacity: 1; transform: translateX(0); }
+    41.5%, 100% { opacity: 0; transform: translateX(-14px); }
+  }
+  @keyframes shotB {
+    0%, 39.5% { opacity: 0; transform: translateX(16px); }
+    41.5%, 55.5% { opacity: 1; transform: translateX(0); }
+    57.5%, 100% { opacity: 0; transform: translateX(-14px); }
+  }
+  @keyframes shotC {
+    0%, 55.5% { opacity: 0; transform: translateX(16px); }
+    57.5%, 71% { opacity: 1; transform: translateX(0); }
+    74%, 100% { opacity: 0; transform: translateX(-14px); }
+  }
+
+  .cap-1 { animation-name: capA; }
+  .cap-2 { animation-name: capB; }
+  .cap-3 { animation-name: capC; }
+  @keyframes capA {
+    0%, 22.5% { opacity: 0; transform: translateY(18px); }
+    25.5%, 38% { opacity: 1; transform: translateY(0); }
+    40.5%, 100% { opacity: 0; transform: translateY(-12px); }
+  }
+  @keyframes capB {
+    0%, 40.5% { opacity: 0; transform: translateY(18px); }
+    43.5%, 54% { opacity: 1; transform: translateY(0); }
+    56.5%, 100% { opacity: 0; transform: translateY(-12px); }
+  }
+  @keyframes capC {
+    0%, 56.5% { opacity: 0; transform: translateY(18px); }
+    59.5%, 69.5% { opacity: 1; transform: translateY(0); }
+    72.5%, 100% { opacity: 0; transform: translateY(-12px); }
+  }
+
+  .end .end-anim { animation-name: endLife; }
+  @keyframes endLife {
+    0%, 72.5% { opacity: 0; transform: translateY(22px); }
+    76.5%, 100% { opacity: 1; transform: translateY(0); }
+  }
+  .end .qr-pop { animation-name: qrPop; }
+  @keyframes qrPop {
+    0%, 76% { opacity: 0; transform: translateY(18px) scale(0.96); }
+    80.5%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ============ 9:16 (1080 x 1920) ============ */
+  body.f-9x16 .halo { width: 900px; height: 900px; left: 50%; top: 560px; margin-left: -450px; }
+  body.f-9x16 .intro { position: absolute; inset: 92px 88px auto 88px; z-index: 3; }
+  body.f-9x16 .intro .kicker { font-size: 30px; margin-bottom: 26px; }
+  body.f-9x16 .intro .kicker::before { width: 34px; }
+  body.f-9x16 .intro h1 { font-size: 88px; }
+  body.f-9x16 .intro .sub { font-size: 34px; margin-top: 22px; }
+  body.f-9x16 .device { left: 290px; top: 608px; width: 500px; height: 1116px; border-radius: 68px; padding: 14px; }
+  body.f-9x16 .device .screen { border-radius: 54px; }
+  body.f-9x16 .cap { left: 64px; right: 64px; bottom: 78px; padding: 40px 46px 44px; border-radius: 34px; min-height: 274px; }
+  body.f-9x16 .cap .num { font-size: 28px; }
+  body.f-9x16 .cap h2 { font-size: 60px; }
+  body.f-9x16 .cap p { font-size: 34px; margin-top: 14px; }
+  body.f-9x16 .end { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 34px; padding: 96px 90px; }
+  body.f-9x16 .end .kicker { font-size: 30px; justify-content: center; }
+  body.f-9x16 .end .kicker::before { width: 34px; }
+  body.f-9x16 .end h2 { font-size: 100px; }
+  body.f-9x16 .end .end-name { font-size: 46px; margin-top: 26px; }
+  body.f-9x16 .end .end-tag { font-size: 34px; margin-top: 12px; max-width: 30ch; }
+  body.f-9x16 .end .end-url { font-size: 24px; margin-top: 18px; }
+  body.f-9x16 .qr-card { width: 480px; height: 480px; padding: 26px; border-radius: 36px; }
+  body.f-9x16 .qr-label { font-size: 26px; margin-top: 18px; }
+  body.f-9x16 .end .qr-wrap { display: flex; flex-direction: column; align-items: center; }
+
+  /* ============ 16:9 (1920 x 1080) ============ */
+  body.f-16x9 .halo { width: 760px; height: 760px; left: 1320px; top: 210px; }
+  body.f-16x9 .intro { position: absolute; left: 120px; top: 0; bottom: 0; width: 1020px; display: flex; flex-direction: column; justify-content: center; z-index: 3; }
+  body.f-16x9 .intro .kicker { font-size: 30px; margin-bottom: 30px; }
+  body.f-16x9 .intro .kicker::before { width: 40px; }
+  body.f-16x9 .intro h1 { font-size: 108px; }
+  body.f-16x9 .intro .sub { font-size: 40px; margin-top: 28px; max-width: 30ch; }
+  body.f-16x9 .device { left: 1268px; top: 78px; width: 430px; height: 960px; border-radius: 62px; padding: 13px; }
+  body.f-16x9 .device .screen { border-radius: 49px; }
+  body.f-16x9 .cap { left: 120px; bottom: 88px; width: 980px; padding: 36px 44px 40px; border-radius: 30px; min-height: 250px; }
+  body.f-16x9 .cap .num { font-size: 26px; }
+  body.f-16x9 .cap h2 { font-size: 62px; }
+  body.f-16x9 .cap p { font-size: 34px; margin-top: 12px; max-width: 36ch; }
+  body.f-16x9 .end .end-anim { position: absolute; left: 120px; top: 0; bottom: 0; width: 980px; display: flex; flex-direction: column; justify-content: center; }
+  body.f-16x9 .end .kicker { font-size: 30px; margin-bottom: 26px; }
+  body.f-16x9 .end .kicker::before { width: 40px; }
+  body.f-16x9 .end h2 { font-size: 116px; }
+  body.f-16x9 .end .end-name { font-size: 52px; margin-top: 30px; }
+  body.f-16x9 .end .end-tag { font-size: 36px; margin-top: 12px; max-width: 26ch; }
+  body.f-16x9 .end .end-url { font-size: 24px; margin-top: 22px; max-width: 52ch; }
+  body.f-16x9 .end .qr-wrap { position: absolute; right: 190px; top: 250px; display: flex; flex-direction: column; align-items: center; }
+  body.f-16x9 .qr-card { width: 540px; height: 540px; padding: 30px; border-radius: 40px; }
+  body.f-16x9 .qr-label { font-size: 28px; margin-top: 20px; }
+
+  /* ============ 1:1 (1080 x 1080) ============ */
+  body.f-1x1 .halo { width: 620px; height: 620px; left: 610px; top: 230px; }
+  body.f-1x1 .intro { position: absolute; left: 68px; top: 0; bottom: 0; width: 540px; display: flex; flex-direction: column; justify-content: center; z-index: 3; }
+  body.f-1x1 .intro .kicker { font-size: 24px; margin-bottom: 22px; }
+  body.f-1x1 .intro .kicker::before { width: 30px; }
+  body.f-1x1 .intro h1 { font-size: 76px; }
+  body.f-1x1 .intro .sub { font-size: 30px; margin-top: 22px; max-width: 26ch; }
+  body.f-1x1 .device { left: 654px; top: 112px; width: 348px; height: 856px; border-radius: 54px; padding: 11px; }
+  body.f-1x1 .device .screen { border-radius: 43px; }
+  body.f-1x1 .cap { left: 68px; right: 68px; bottom: 62px; padding: 30px 36px 34px; border-radius: 26px; min-height: 218px; }
+  body.f-1x1 .cap .num { font-size: 22px; margin-bottom: 10px; }
+  body.f-1x1 .cap h2 { font-size: 46px; }
+  body.f-1x1 .cap p { font-size: 27px; margin-top: 10px; }
+  body.f-1x1 .end .end-anim { position: absolute; left: 68px; top: 0; bottom: 0; width: 540px; display: flex; flex-direction: column; justify-content: center; }
+  body.f-1x1 .end .kicker { font-size: 24px; margin-bottom: 20px; }
+  body.f-1x1 .end .kicker::before { width: 30px; }
+  body.f-1x1 .end h2 { font-size: 82px; }
+  body.f-1x1 .end .end-name { font-size: 38px; margin-top: 22px; }
+  body.f-1x1 .end .end-tag { font-size: 28px; margin-top: 10px; max-width: 24ch; }
+  body.f-1x1 .end .end-url { font-size: 20px; margin-top: 16px; max-width: 34ch; }
+  body.f-1x1 .end .qr-wrap { position: absolute; right: 76px; top: 262px; display: flex; flex-direction: column; align-items: center; }
+  body.f-1x1 .qr-card { width: 380px; height: 380px; padding: 22px; border-radius: 30px; }
+  body.f-1x1 .qr-label { font-size: 22px; margin-top: 16px; }
+</style>
+</head>
+<body class="f-9x16">
+<div class="stage">
+  <div class="halo" aria-hidden="true"></div>
+
+  <div class="device anim">
+    <div class="screen">
+      <img class="shot shot-1 anim" alt="">
+      <img class="shot shot-2 anim" alt="">
+      <img class="shot shot-3 anim" alt="">
+    </div>
+  </div>
+
+  <div class="intro">
+    <div class="intro-in anim">
+      <p class="kicker" id="v-kicker"></p>
+      <h1 id="v-title"></h1>
+      <p class="sub" id="v-sub"></p>
+    </div>
+  </div>
+
+  <div class="captions">
+    <div class="cap cap-1 anim">
+      <p class="num" id="c1-num">01</p>
+      <h2 id="c1-t"></h2>
+      <p id="c1-x"></p>
+    </div>
+    <div class="cap cap-2 anim">
+      <p class="num" id="c2-num">02</p>
+      <h2 id="c2-t"></h2>
+      <p id="c2-x"></p>
+    </div>
+    <div class="cap cap-3 anim">
+      <p class="num" id="c3-num">03</p>
+      <h2 id="c3-t"></h2>
+      <p id="c3-x"></p>
+    </div>
+  </div>
+
+  <div class="end">
+    <div class="end-anim anim">
+      <p class="kicker" id="e-kicker"></p>
+      <h2 id="e-title">Escanea y descarga</h2>
+      <p class="end-name" id="e-name"></p>
+      <p class="end-tag" id="e-tag"></p>
+      <p class="end-url" id="e-url"></p>
+    </div>
+    <div class="qr-wrap">
+      <div class="qr-card qr-pop anim"><img id="e-qr" alt="Código QR de descarga"></div>
+      <p class="qr-label qr-pop anim">Apunta la cámara de tu Android</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var DATA = window.__VIDEO_DATA__ || {};
+  var params = new URLSearchParams(location.search);
+  var formato = params.get('formato') || '9x16';
+  if (['9x16', '16x9', '1x1'].indexOf(formato) === -1) formato = '9x16';
+  var duracion = parseFloat(params.get('duracion') || '12');
+  if (!(duracion > 4)) duracion = 12;
+
+  document.body.className = 'f-' + formato;
+  document.documentElement.style.setProperty('--dur', duracion + 's');
+  var root = document.documentElement.style;
+  if (DATA.acento) root.setProperty('--acento', DATA.acento);
+  if (DATA.acentoTexto) root.setProperty('--acento-texto', DATA.acentoTexto);
+  if (DATA.acentoSuave) root.setProperty('--acento-suave', DATA.acentoSuave);
+  if (DATA.fondo) root.setProperty('--fondo', DATA.fondo);
+  if (DATA.tinta) root.setProperty('--tinta', DATA.tinta);
+
+  function set(id, value) { var el = document.getElementById(id); if (el) el.textContent = value || ''; }
+  var app = DATA.app || {};
+  set('v-kicker', [app.nombre, app.version ? 'v' + app.version : '', app.plataforma].filter(Boolean).join('  ·  '));
+  set('v-title', DATA.tagline || app.nombre || '');
+  set('v-sub', DATA.descripcion || '');
+
+  var items = (DATA.items || []).slice(0, 3);
+  var shots = document.querySelectorAll('.shot');
+  for (var i = 0; i < 3; i++) {
+    var item = items[i] || items[items.length - 1] || {};
+    if (shots[i]) {
+      shots[i].src = item.captura || '';
+      shots[i].alt = item.titulo || '';
+    }
+    set('c' + (i + 1) + '-t', item.titulo || '');
+    set('c' + (i + 1) + '-x', item.texto || '');
+  }
+
+  set('e-kicker', 'Disponible para ' + (app.plataforma || 'Android'));
+  set('e-name', app.nombre || '');
+  set('e-tag', DATA.tagline || '');
+  var url = DATA.url || '';
+  var shortUrl = url;
+  try {
+    var u = new URL(url);
+    shortUrl = u.host + (u.pathname.length > 1 ? u.pathname : '');
+  } catch (err) { /* deja la URL completa */ }
+  set('e-url', shortUrl);
+  var qr = document.getElementById('e-qr');
+  if (qr) qr.src = DATA.qr || '';
+
+  function freeze(t) {
+    var all = document.querySelectorAll('.anim');
+    for (var j = 0; j < all.length; j++) {
+      all[j].style.animationDelay = (-t) + 's';
+    }
+    document.body.classList.remove('play');
+  }
+
+  var tParam = params.get('t');
+  if (tParam !== null) {
+    freeze(parseFloat(tParam) || 0);
+    window.__ready = true;
+    return;
+  }
+
+  var imgs = Array.prototype.slice.call(document.images);
+  var ready = Promise.all(imgs.map(function (img) {
+    if (img.complete && img.naturalWidth) return Promise.resolve();
+    return new Promise(function (res) { img.onload = res; img.onerror = res; });
+  }));
+  ready.then(function () {
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        document.body.classList.add('play');
+        window.__ready = true;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
