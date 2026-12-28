@@ -17,7 +17,7 @@ Convierte un repo de app en material de venta verificable. El repo se lee en sol
 | `video-9x16.mp4`, `video-16x9.mp4`, `video-1x1.mp4` | Videos de ~12 s, 30 fps, H.264/yuv420p, timbre distinto por formato. Solo los formatos pedidos. |
 | `poster.jpg` y `poster-<formato>.jpg` | Miniatura del video (fotograma estable a los 4,6 s, con caption visible). `poster.jpg` copia el del primer formato. |
 | `capturas/` | Capturas reales de la app, en PNG. |
-| `datos.json` | Fuente única de verdad: identidad, comercial, capturas, APK, contacto y marca. |
+| `datos.json` | Fuente única de verdad: identidad, comercial, capturas, APK, PC opcional, contacto (incluye WhatsApp) y marca. |
 | `validacion/` | `reporte.md`, `resultado.json`, `qr-apk.json`, `pendientes.json`, `qa/` con capturas a 1440, 768 y 320 px y `video-fuente.html`. |
 
 ## Flujo
@@ -27,7 +27,7 @@ Convierte un repo de app en material de venta verificable. El repo se lee en sol
 3. **Preguntas mínimas.** Pide solo lo que falte y sea necesario. Si el usuario no responde, deja el campo vacío y se renderizará "Pendiente de confirmar" (y se listará en `validacion/pendientes.json`). No bloquees el trabajo por datos opcionales.
 4. **Capturas.** Sirve la app en local y captura con Playwright MCP: `browser_navigate`, `browser_resize`, `browser_snapshot`, `browser_click`, `browser_fill_form`/`browser_type` y `browser_take_screenshot`. Comprueba que cada interacción funciona (pestañas, filtros, formulario). Respaldo reproducible: `scripts/capture_screens.py` con un `plan-capturas.json`. Ver `references/captura-playwright.md`.
 5. **QR y APK.** `scripts/make_qr.py` valida la URL HTTPS (200 tras redirecciones, `Content-Type` de APK, tamaño, SHA-256, ZIP con `AndroidManifest.xml`, versión esperada) y genera `qr-apk.png`; luego lo decodifica con `scripts/qr_decode.mjs` y exige coincidencia exacta. Ver `references/qr-apk.md`.
-6. **Manuales.** `scripts/make_manual.py` renderiza ambos HTML con `datos.json`, las capturas y el QR incrustados. Sin JS, sin CDN, sin fuentes externas. Ver `references/diseno-offline.md` y `references/copy-comercial.md`.
+6. **Manuales.** `scripts/make_manual.py` renderiza ambos HTML con `datos.json`, las capturas y el QR incrustados. Agrega el enlace de WhatsApp y, si `pc.url` existe, un bloque de descarga para Windows. Sin JS, sin CDN, sin fuentes externas. Ver `references/diseno-offline.md` y `references/copy-comercial.md`.
 7. **Video.** `scripts/make_video.py` inyecta los datos en `assets/plantilla/video.html`, graba con Playwright + Chrome y codifica con ffmpeg. Sin `--audio` el video no lleva sonido. Solo se acepta música o voz con licencia explícita del usuario. Ver `references/video-formatos.md`.
 8. **Validación.** `scripts/validate.py` revisa HTML offline (recursos externos, imágenes `data:`, anclas, pie, acentos), QR contra la URL, videos con `ffprobe` y QA en navegador a 1440, 768 y 320 px con contraste y desbordamiento. Corrige todo fallo antes de entregar. Ver `references/validacion.md`.
 9. **Cierre.** Resume al usuario qué se validó, qué quedó pendiente de confirmar y qué archivo abrir. Si vas a publicar la skill, sigue `references/validacion.md` (evals y empaquetado).

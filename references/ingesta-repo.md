@@ -115,8 +115,20 @@ APP/
     "version": "1.19.0",
     "nota": "Aclaración opcional"
   },
+  "pc": {
+    "url": "https://dominio/ruta/app.exe",
+    "etiqueta": "Windows",
+    "descripcion": "Ejecutable portátil para Windows, sin instalación.",
+    "version": "1.19.0",
+    "tamano": "12,8 MB",
+    "content_type": "application/octet-stream",
+    "nombre_archivo": "app.exe",
+    "sha256": "",
+    "validado": "2026-12-28",
+    "nota": "Aclaración opcional"
+  },
   "contacto": {
-    "empresa": "", "persona": "", "cargo": "", "telefono": "", "email": "", "web": ""
+    "empresa": "", "persona": "", "cargo": "", "telefono": "", "whatsapp": "", "email": "", "web": ""
   },
   "marca": { "autor": "", "anio": "2026" }
 }
@@ -124,11 +136,15 @@ APP/
 
 `make_qr.py` agrega a `apk` los campos validados: `tamano`, `content_type`, `nombre_archivo`, `sha256` y `validado`.
 
+`pc` es opcional. Si trae `url`, `make_manual.py` agrega un botón de descarga y un bloque con versión, tamaño, Content-Type, archivo, SHA-256, fecha de validación y nota. El ejecutable de Windows no se valida en `make_qr.py`; descárgalo aparte, calcula su SHA-256 y guarda la evidencia en `validacion/`.
+
 ## Campos requeridos y opcionales
 
-Requeridos (`--strict` falla si faltan): `app.nombre`, `app.tagline`, `app.version`, `app.plataforma`, `comercial.problema`, `comercial.publico`, `comercial.propuesta_valor`, al menos una función en `comercial.funciones`, al menos una captura en `capturas`, `apk.url`, `contacto.empresa` y al menos un medio de contacto (`email`, `telefono` o `web`), y `qr-apk.png`.
+Requeridos (`--strict` falla si faltan): `app.nombre`, `app.tagline`, `app.version`, `app.plataforma`, `comercial.problema`, `comercial.publico`, `comercial.propuesta_valor`, al menos una función en `comercial.funciones`, al menos una captura en `capturas`, `apk.url`, `contacto.empresa` y al menos un medio de contacto (`email`, `telefono`, `whatsapp` o `web`), y `qr-apk.png`.
 
-Opcionales (se renderiza "Pendiente de confirmar" o se omite con elegancia): beneficios, cómo funciona, guion de demo, objeciones, FAQ, diferenciadores, precio, elevator pitch, posicionamiento, textos listos, `marca.autor`.
+Opcionales (`pc` solo se renderiza si tiene `url`): `pc.*`, `contacto.persona`, `contacto.cargo`, `contacto.email`, `contacto.web`, `contacto.whatsapp`.
+
+Opcionales (se renderiza "Pendiente de confirmar" o se omite con elegancia): beneficios, cómo funciona, guion de demo, objeciones, FAQ, diferenciadores, precio, elevator pitch, posicionamiento, textos listos, `marca.autor`, `pc.*` (si falta `pc.url` se omite el bloque Windows).
 
 ## Iconos disponibles
 

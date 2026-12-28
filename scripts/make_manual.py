@@ -120,6 +120,7 @@ class Manual:
         self.app = datos.get("app") or {}
         self.com = datos.get("comercial") or {}
         self.apk = datos.get("apk") or {}
+        self.pc = datos.get("pc") if isinstance(datos.get("pc"), dict) else {}
         self.contacto = datos.get("contacto") or {}
         self.marca = datos.get("marca") or {}
         self.capturas_dir = capturas_dir
@@ -171,8 +172,10 @@ class Manual:
         self.req(self.com.get("propuesta_valor"), "comercial.propuesta_valor")
         self.req(self.apk.get("url"), "apk.url")
         self.req(self.contacto.get("empresa"), "contacto.empresa")
-        if not (texto(self.contacto.get("email")) or texto(self.contacto.get("telefono")) or texto(self.contacto.get("web"))):
-            self.pendientes_requeridos.append("contacto.email | contacto.telefono | contacto.web (al menos uno)")
+        if not (texto(self.contacto.get("email")) or texto(self.contacto.get("telefono")) or texto(self.contacto.get("whatsapp")) or texto(self.contacto.get("web"))):
+            self.pendientes_requeridos.append("contacto.email | contacto.telefono | contacto.whatsapp | contacto.web (al menos uno)")
+        if self.pc and not texto(self.pc.get("url")):
+            self.pendientes_opcionales.append("pc.url")
         if not lista(self.com.get("funciones")):
             self.pendientes_requeridos.append("comercial.funciones (al menos una)")
         if not lista(self.d.get("capturas")):
@@ -229,7 +232,7 @@ class Manual:
             f'<meta name="description" content="{e(descripcion)}">\n'
             f'<meta name="author" content="{e(texto(self.marca.get("autor")) or texto(self.contacto.get("empresa")))}">\n'
             f'<meta name="generator" content="manual-app-comercial">\n'
-            f"<style>{self.estilos()}\n{self.css}</style>\n"
+            f"<style>{self.css}\n{self.estilos()}</style>\n"
             "</head>\n"
         )
 
@@ -283,6 +286,46 @@ class Manual:
             "</div>"
         )
 
+    def data_list(self, filas: list[tuple[str, str, bool]]) -> str:
+        if not filas:
+            return ""
+        partes = []
+        for k, v, mono in filas:
+            clase = ' class="mono"' if mono else ""
+            partes.append(f'<div class="data-row"><dt>{e(k)}</dt><dd{clase}>{e(v)}</dd></div>')
+        return f'<dl class="data-list mt-24">{"".join(partes)}</dl>'
+
+    def bloque_pc(self) -> str:
+        pc = self.pc
+        url = texto(pc.get("url"))
+        if not url:
+            return ""
+        filas = []
+        if texto(pc.get("version")):
+            filas.append(("Versión", texto(pc.get("version")), False))
+        if texto(pc.get("tamano")):
+            filas.append(("Tamaño", texto(pc.get("tamano")), False))
+        if texto(pc.get("content_type")):
+            filas.append(("Content-Type", texto(pc.get("content_type")), True))
+        if texto(pc.get("nombre_archivo")):
+            filas.append(("Archivo", texto(pc.get("nombre_archivo")), True))
+        if texto(pc.get("sha256")):
+            filas.append(("SHA-256", texto(pc.get("sha256")), True))
+        if texto(pc.get("validado")):
+            filas.append(("Validado", texto(pc.get("validado")), False))
+        if texto(pc.get("nota")):
+            filas.append(("Nota", texto(pc.get("nota")), False))
+        descripcion = texto(pc.get("descripcion"))
+        return (
+            '<div class="platform-block">'
+            f'<h3>{icono("download", "icon icon-tinta")}<span>{e(texto(pc.get("etiqueta")) or "Windows")}</span></h3>'
+            + (f'<p class="platform-note">{e(descripcion)}</p>' if descripcion else "")
+            + f'<div class="actions"><a class="btn btn-secundario" href="{e(url)}" download>'
+            f'{svg_icono_suelto("download")}<span>Descargar para {e(texto(pc.get("etiqueta")) or "Windows")}</span></a></div>'
+            + self.data_list(filas)
+            + "</div>"
+        )
+
     def bloque_descarga(self, interno: bool) -> str:
         qr = self.qr_uri()
         url = texto(self.apk.get("url"))
@@ -301,28 +344,22 @@ class Manual:
         )
         filas = []
         if texto(self.app.get("version")):
-            filas.append(("Versión", e(texto(self.app.get("version"))), False))
+            filas.append(("Versión", texto(self.app.get("version")), False))
         if texto(self.apk.get("version")):
-            filas.append(("Versión del APK", e(texto(self.apk.get("version"))), False))
+            filas.append(("Versión del APK", texto(self.apk.get("version")), False))
         if texto(self.apk.get("tamano")):
-            filas.append(("Tamaño", e(texto(self.apk.get("tamano"))), False))
+            filas.append(("Tamaño", texto(self.apk.get("tamano")), False))
         if texto(self.apk.get("content_type")):
-            filas.append(("Content-Type", e(texto(self.apk.get("content_type"))), True))
+            filas.append(("Content-Type", texto(self.apk.get("content_type")), True))
         if texto(self.apk.get("nombre_archivo")):
-            filas.append(("Archivo", e(texto(self.apk.get("nombre_archivo"))), True))
+            filas.append(("Archivo", texto(self.apk.get("nombre_archivo")), True))
         if texto(self.apk.get("sha256")):
-            filas.append(("SHA-256", e(texto(self.apk.get("sha256"))), True))
+            filas.append(("SHA-256", texto(self.apk.get("sha256")), True))
         if texto(self.apk.get("validado")):
-            filas.append(("Validado", e(texto(self.apk.get("validado"))), False))
+            filas.append(("Validado", texto(self.apk.get("validado")), False))
         if texto(self.apk.get("nota")):
-            filas.append(("Nota", e(texto(self.apk.get("nota"))), False))
-        datos_html = ""
-        if filas:
-            partes_filas = []
-            for k, v, mono in filas:
-                clase = ' class="mono"' if mono else ""
-                partes_filas.append(f'<div class="data-row"><dt>{e(k)}</dt><dd{clase}>{v}</dd></div>')
-            datos_html = f'<dl class="data-list mt-24">{"".join(partes_filas)}</dl>'
+            filas.append(("Nota", texto(self.apk.get("nota")), False))
+        datos_html = self.data_list(filas)
         if url:
             boton = (
                 f'<div class="actions"><a class="btn btn-secundario" href="{e(url)}" download>'
@@ -340,7 +377,7 @@ class Manual:
             if not valor
         ]
         del faltan  # los pendientes globales ya se registran en validar()
-        return f'<div class="download"><div>{qr_card}{boton}{datos_html}</div><div>{self.bloque_contacto()}</div></div>'
+        return f'<div class="download"><div>{qr_card}{boton}{datos_html}{self.bloque_pc()}</div><div>{self.bloque_contacto()}</div></div>'
 
     def bloque_contacto(self) -> str:
         lineas = []
@@ -352,6 +389,9 @@ class Manual:
             lineas.append(e(persona))
         if texto(self.contacto.get("telefono")):
             lineas.append(f'Teléfono: <a href="tel:{e(re.sub(r"[^+0-9]", "", texto(self.contacto.get("telefono"))))}">{e(texto(self.contacto.get("telefono")))}</a>')
+        if texto(self.contacto.get("whatsapp")):
+            digitos = re.sub(r"\D", "", texto(self.contacto.get("whatsapp")))
+            lineas.append(f'WhatsApp: <a href="https://wa.me/{e(digitos)}">{e(texto(self.contacto.get("whatsapp")))}</a>')
         if texto(self.contacto.get("email")):
             lineas.append(f'Email: <a href="mailto:{e(texto(self.contacto.get("email")))}">{e(texto(self.contacto.get("email")))}</a>')
         if texto(self.contacto.get("web")):
@@ -375,6 +415,9 @@ class Manual:
             contacto_lineas.append(f'<a href="mailto:{e(texto(self.contacto.get("email")))}">{e(texto(self.contacto.get("email")))}</a>')
         if texto(self.contacto.get("telefono")):
             contacto_lineas.append(e(texto(self.contacto.get("telefono"))))
+        if texto(self.contacto.get("whatsapp")):
+            digitos = re.sub(r"\D", "", texto(self.contacto.get("whatsapp")))
+            contacto_lineas.append(f'WhatsApp: <a href="https://wa.me/{e(digitos)}">{e(texto(self.contacto.get("whatsapp")))}</a>')
         if texto(self.contacto.get("web")):
             contacto_lineas.append(f'<a href="{e(texto(self.contacto.get("web")))}">{e(texto(self.contacto.get("web")))}</a>')
         if not contacto_lineas:
@@ -491,6 +534,10 @@ class Manual:
             acciones.append(
                 f'<a class="btn btn-primario" href="{e(texto(self.apk.get("url")))}" download>{svg_icono_suelto("download")}<span>Descargar APK</span></a>'
             )
+        if texto(self.pc.get("url")):
+            acciones.append(
+                f'<a class="btn btn-secundario" href="{e(texto(self.pc.get("url")))}" download>{svg_icono_suelto("download")}<span>Descargar para {e(texto(self.pc.get("etiqueta")) or "Windows")}</span></a>'
+            )
         acciones.append('<a class="btn btn-secundario" href="#funciones">Ver funciones</a>')
 
         nota_hero = []
@@ -592,7 +639,7 @@ class Manual:
         # Descarga
         p.append(
             '<section class="section" aria-labelledby="t-descarga"><div class="wrap">'
-            + self.seccion_head("05", "Descarga y contacto", "Instala la app desde el APK oficial y habla con el equipo si necesitas ayuda.", "descarga").replace("<h2>", '<h2 id="t-descarga">', 1)
+            + self.seccion_head("05", "Descarga y contacto", "Instala la app desde el APK oficial o el ejecutable para Windows y habla con el equipo si necesitas ayuda." if texto(self.pc.get("url")) else "Instala la app desde el APK oficial y habla con el equipo si necesitas ayuda.", "descarga").replace("<h2>", '<h2 id="t-descarga">', 1)
             + self.bloque_descarga(interno=False)
             + "</div></section>"
         )
@@ -631,6 +678,10 @@ class Manual:
         if texto(self.apk.get("url")):
             acciones.append(
                 f'<a class="btn btn-primario" href="{e(texto(self.apk.get("url")))}" download>{svg_icono_suelto("download")}<span>Descargar APK</span></a>'
+            )
+        if texto(self.pc.get("url")):
+            acciones.append(
+                f'<a class="btn btn-secundario" href="{e(texto(self.pc.get("url")))}" download>{svg_icono_suelto("download")}<span>Descargar para {e(texto(self.pc.get("etiqueta")) or "Windows")}</span></a>'
             )
         acciones.append('<a class="btn btn-secundario" href="ficha-cliente.html">Abrir ficha de cliente</a>')
         meta = []
@@ -773,7 +824,7 @@ class Manual:
 
         # 10 Descarga y verificacion
         sec = ['<section class="section" aria-labelledby="t-desc"><div class="wrap">']
-        sec.append(self.seccion_head("10", "Descarga y verificación", "Datos del APK validados. El QR apunta directo al archivo, no a una tienda.", "descarga").replace("<h2>", '<h2 id="t-desc">', 1))
+        sec.append(self.seccion_head("10", "Descarga y verificación", "Datos del APK y del ejecutable de Windows validados. El QR apunta directo al archivo, no a una tienda." if texto(self.pc.get("url")) else "Datos del APK validados. El QR apunta directo al archivo, no a una tienda.", "descarga").replace("<h2>", '<h2 id="t-desc">', 1))
         sec.append(self.bloque_descarga(interno=True))
         sec.append("</div></section>")
         p.append("".join(sec))

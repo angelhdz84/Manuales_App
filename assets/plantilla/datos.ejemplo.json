@@ -84,11 +84,24 @@
     "version": "1.0.0",
     "nota": "Si el APK es de ejemplo o de terceros, dilo aquí. Si no, deja la nota vacía."
   },
+  "pc": {
+    "url": "https://dominio-publico.example/ruta/app.exe",
+    "etiqueta": "Windows",
+    "descripcion": "Ejecutable portátil para Windows, sin instalación.",
+    "version": "1.0.0",
+    "tamano": "12,8 MB",
+    "content_type": "application/octet-stream",
+    "nombre_archivo": "app.exe",
+    "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "validado": "2026-01-01",
+    "nota": "Campo opcional. Si no hay descarga para PC, elimina el bloque pc."
+  },
   "contacto": {
     "empresa": "Empresa",
     "persona": "Nombre y apellido",
     "cargo": "Cargo",
     "telefono": "+00 000 000 000",
+    "whatsapp": "+00 000 000 000",
     "email": "ventas@dominio.example",
     "web": "https://dominio.example"
   },

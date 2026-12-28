@@ -28,7 +28,7 @@
   img { display: block; }
 
   .stage { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: var(--fondo); }
-  .halo { position: absolute; border-radius: 50%; background: var(--acento-suave); }
+  .halo { position: absolute; background: radial-gradient(circle closest-side at 50% 50%, var(--acento-suave) 0 99.5%, transparent 100%); }
 
   .kicker { display: flex; align-items: center; gap: 16px; font-family: var(--mono); color: var(--tinta-2); letter-spacing: 0.01em; }
   .kicker::before { content: ""; height: 4px; background: var(--acento); border-radius: 4px; flex: none; }

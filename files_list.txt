@@ -1,53 +1,53 @@
-﻿F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\assets\plantilla\base.css
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\assets\plantilla\datos.ejemplo.json
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\assets\plantilla\video.html
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\evals\evals.json
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\evals\files\barberia-norte-repo\.env
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\evals\files\barberia-norte-repo\app\index.html
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\evals\files\barberia-norte-repo\CHANGELOG.md
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\evals\files\barberia-norte-repo\docs\negocio.md
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\evals\files\barberia-norte-repo\package.json
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\evals\files\barberia-norte-repo\README.md
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\references\captura-playwright.md
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\references\copy-comercial.md
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\references\diseno-offline.md
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\references\fuentes-creditos.md
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\references\ingesta-repo.md
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\references\qr-apk.md
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\references\skills-recomendadas.md
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\references\validacion.md
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\references\video-formatos.md
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\jsQR.js
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\jsQR.LICENSE.txt
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs.LICENSE.txt
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs\bitmapper.js
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs\bitpacker.js
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs\chunkstream.js
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs\constants.js
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs\crc.js
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs\filter-pack.js
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs\filter-parse.js
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs\filter-parse-async.js
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs\filter-parse-sync.js
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs\format-normaliser.js
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs\interlace.js
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs\package.json
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs\packer.js
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs\packer-async.js
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs\packer-sync.js
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs\paeth-predictor.js
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs\parser.js
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs\parser-async.js
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs\parser-sync.js
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs\png.js
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs\png-sync.js
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs\sync-inflate.js
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\_vendor\qr\pngjs\sync-reader.js
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\capture_screens.py
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\check_entorno.py
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\make_manual.py
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\make_qr.py
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\make_video.py
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\qr_decode.mjs
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\scripts\validate.py
-F:\REPOSITORIOS GitHUB\Manuales_App\manual-app-comercial\SKILL.md
+﻿assets/plantilla/base.css
+assets/plantilla/datos.ejemplo.json
+assets/plantilla/video.html
+evals/evals.json
+evals/files/barberia-norte-repo/.env
+evals/files/barberia-norte-repo/app/index.html
+evals/files/barberia-norte-repo/CHANGELOG.md
+evals/files/barberia-norte-repo/docs/negocio.md
+evals/files/barberia-norte-repo/package.json
+evals/files/barberia-norte-repo/README.md
+references/captura-playwright.md
+references/copy-comercial.md
+references/diseno-offline.md
+references/fuentes-creditos.md
+references/ingesta-repo.md
+references/qr-apk.md
+references/skills-recomendadas.md
+references/validacion.md
+references/video-formatos.md
+scripts/_vendor/qr/jsQR.js
+scripts/_vendor/qr/jsQR.LICENSE.txt
+scripts/_vendor/qr/pngjs.LICENSE.txt
+scripts/_vendor/qr/pngjs/bitmapper.js
+scripts/_vendor/qr/pngjs/bitpacker.js
+scripts/_vendor/qr/pngjs/chunkstream.js
+scripts/_vendor/qr/pngjs/constants.js
+scripts/_vendor/qr/pngjs/crc.js
+scripts/_vendor/qr/pngjs/filter-pack.js
+scripts/_vendor/qr/pngjs/filter-parse.js
+scripts/_vendor/qr/pngjs/filter-parse-async.js
+scripts/_vendor/qr/pngjs/filter-parse-sync.js
+scripts/_vendor/qr/pngjs/format-normaliser.js
+scripts/_vendor/qr/pngjs/interlace.js
+scripts/_vendor/qr/pngjs/package.json
+scripts/_vendor/qr/pngjs/packer.js
+scripts/_vendor/qr/pngjs/packer-async.js
+scripts/_vendor/qr/pngjs/packer-sync.js
+scripts/_vendor/qr/pngjs/paeth-predictor.js
+scripts/_vendor/qr/pngjs/parser.js
+scripts/_vendor/qr/pngjs/parser-async.js
+scripts/_vendor/qr/pngjs/parser-sync.js
+scripts/_vendor/qr/pngjs/png.js
+scripts/_vendor/qr/pngjs/png-sync.js
+scripts/_vendor/qr/pngjs/sync-inflate.js
+scripts/_vendor/qr/pngjs/sync-reader.js
+scripts/capture_screens.py
+scripts/check_entorno.py
+scripts/make_manual.py
+scripts/make_qr.py
+scripts/make_video.py
+scripts/qr_decode.mjs
+scripts/validate.py
+SKILL.md

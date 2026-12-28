@@ -57,6 +57,12 @@ def hex_valido(valor, respaldo):
     return valor if isinstance(valor, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", valor) else respaldo
 
 
+def mezclar_con_blanco(hexcolor: str, cantidad: float = 0.88) -> str:
+    r, g, b = (int(hexcolor[i : i + 2], 16) for i in (1, 3, 5))
+    mezcla = [round(c + (255 - c) * cantidad) for c in (r, g, b)]
+    return "#{:02x}{:02x}{:02x}".format(*mezcla)
+
+
 def buscar_ejecutable(explicito: str | None, variable_env: str, nombres: list[str], candidatos: list[str]) -> str | None:
     if explicito and Path(explicito).is_file():
         return str(Path(explicito).resolve())
@@ -118,6 +124,7 @@ def construir_datos(datos: dict, capturas_dir: Path, qr_path: Path) -> dict:
     if not qr_uri:
         raise SystemExit(f"No existe el QR: {qr_path}. Genera qr-apk.png con make_qr.py.")
     color = app.get("color") or {}
+    acento = hex_valido(color.get("acento"), "#0e6b5c")
     return {
         "app": {
             "nombre": app.get("nombre") or "",
@@ -129,7 +136,8 @@ def construir_datos(datos: dict, capturas_dir: Path, qr_path: Path) -> dict:
         "items": items,
         "qr": qr_uri,
         "url": (datos.get("apk") or {}).get("url") or "",
-        "acento": hex_valido(color.get("acento"), "#0e6b5c"),
+        "acento": acento,
+        "acentoSuave": mezclar_con_blanco(acento, 0.88),
         "fondo": hex_valido(color.get("fondo"), "#f6f4ef"),
         "tinta": hex_valido(color.get("tinta"), "#1c1b18"),
     }
