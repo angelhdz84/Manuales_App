@@ -3,7 +3,7 @@
 
 Uso:
   python make_video.py --datos datos.json --capturas capturas --qr qr-apk.png --salida salida --formatos all
-  python make_video.py ... --formatos 9:16,16:9,1:1 --duracion 12 --audio licencia-musica.mp3
+  python make_video.py ... --formatos 9:16,16:9,1:1 --duracion 22 --audio licencia-musica.mp3
 
 Formatos: 9:16 (1080x1920), 16:9 (1920x1080), 1:1 (1080x1080). 30 fps, H.264, yuv420p.
 Sin --audio el video sale sin pista de sonido. La musica o voz debe tener licencia del usuario.
@@ -169,17 +169,20 @@ def npx_ffmpeg(ffmpeg: str, entrada: Path, salida: Path, ancho: int, alto: int, 
         cmd += ["-ss", f"{inicio:.3f}"]
     cmd += ["-i", str(entrada)]
     if audio:
-        cmd += ["-i", str(audio)]
+        cmd += ["-stream_loop", "-1", "-i", str(audio)]
     cmd += ["-t", f"{duracion:g}", "-vf", vf, "-r", "30", "-c:v", "libx264", "-preset", "medium", "-crf", str(crf), "-pix_fmt", "yuv420p", "-movflags", "+faststart"]
     if audio:
-        cmd += ["-map", "0:v:0", "-map", "1:a:0", "-af", "apad", "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2"]
+        fade_out = max(0.8, duracion - 1.6)
+        af = f"afade=t=in:st=0:d=0.8,afade=t=out:st={fade_out:.3f}:d=1.6,loudnorm=I=-18:TP=-1.5:LRA=11,apad"
+        cmd += ["-map", "0:v:0", "-map", "1:a:0", "-af", af, "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2"]
     else:
         cmd += ["-an"]
     cmd += [str(salida)]
     proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if proc.returncode != 0:
         raise SystemExit("ffmpeg fallo al codificar " + salida.name + ":\n" + (proc.stderr or proc.stdout)[-1200:])
-    cmd_poster = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-ss", "4.6", "-i", str(salida), "-frames:v", "1", "-q:v", "2", str(poster)]
+    poster_seg = duracion * 0.47
+    cmd_poster = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-ss", f"{poster_seg:.3f}", "-i", str(salida), "-frames:v", "1", "-q:v", "2", str(poster)]
     proc = subprocess.run(cmd_poster, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if proc.returncode != 0:
         raise SystemExit("ffmpeg fallo al crear el poster " + poster.name + ":\n" + (proc.stderr or proc.stdout)[-600:])
@@ -192,8 +195,8 @@ def main() -> int:
     ap.add_argument("--qr", default=None, help="PNG del QR (por defecto: qr-apk.png junto a datos.json)")
     ap.add_argument("--salida", required=True)
     ap.add_argument("--formatos", default="all", help="all o lista separada por comas: 9:16,16:9,1:1")
-    ap.add_argument("--duracion", type=float, default=12.0)
-    ap.add_argument("--audio", default=None, help="Archivo de musica/voz con licencia (opcional)")
+    ap.add_argument("--duracion", type=float, default=22.0)
+    ap.add_argument("--audio", default=None, help="Archivo de musica/voz con licencia (opcional; se mezcla con fundido y normalizacion)")
     ap.add_argument("--ffmpeg", default=None)
     ap.add_argument("--chrome", default=None)
     ap.add_argument("--crf", type=int, default=20)
@@ -263,17 +266,14 @@ def main() -> int:
             webms = sorted(tmp.glob("*.webm"), key=lambda x: x.stat().st_mtime)
             if not webms:
                 raise SystemExit("Playwright no genero el video para " + fmt)
-            # La grabacion arranca antes de que la pagina este lista y el webm de Playwright
-            # suele declarar ~0.9 s de mas. Recortamos el pre-roll usando la duracion real:
-            # la animacion ocupa los ultimos (duracion + ~1.5) s del webm.
+            # Playwright empieza el webm cuando la pagina pinta; la animacion arranca en
+            # ese mismo instante. El webm trae ~1.5 s de cola estable al final que -t recorta.
             total_webm = duracion_video(ffmpeg, webms[0])
             inicio = 0.0
-            if total_webm and total_webm > args.duracion + 1.4:
-                inicio = max(0.0, total_webm - (args.duracion + 1.4))
             salida_mp4 = salida / cfg["archivo"]
             npx_ffmpeg(ffmpeg, webms[0], salida_mp4, w, h, args.duracion, salida / cfg["poster"], audio, args.crf, inicio)
             shutil.rmtree(tmp, ignore_errors=True)
-            resultados.append({"formato": fmt, "archivo": str(salida_mp4), "ancho": w, "alto": h, "segundos": round(time.time() - ini, 1), "audio": bool(audio), "bytes": salida_mp4.stat().st_size, "webm_segundos": round(total_webm, 2) if total_webm else None, "recorte_inicio": round(inicio, 2)})
+            resultados.append({"formato": fmt, "archivo": str(salida_mp4), "ancho": w, "alto": h, "duracion": args.duracion, "segundos": round(time.time() - ini, 1), "audio": bool(audio), "audio_archivo": audio.name if audio else None, "bytes": salida_mp4.stat().st_size, "webm_segundos": round(total_webm, 2) if total_webm else None, "recorte_inicio": round(inicio, 2)})
             print(f"OK {fmt}: {salida_mp4.name} ({salida_mp4.stat().st_size / 1024:.0f} KB, {resultados[-1]['segundos']} s)", file=sys.stderr)
         browser.close()
 

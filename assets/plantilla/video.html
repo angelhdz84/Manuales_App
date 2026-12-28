@@ -18,7 +18,7 @@
     --sombra: 0 40px 90px -40px rgba(28, 27, 24, 0.45), 0 4px 14px rgba(28, 27, 24, 0.06);
     --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-    --dur: 12s;
+    --dur: 22s;
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
   }
   * { box-sizing: border-box; }
@@ -76,17 +76,17 @@
   @keyframes introLife {
     0%   { opacity: 0; transform: translateY(28px); }
     4%   { opacity: 1; transform: translateY(0); }
-    19.5% { opacity: 1; transform: translateY(0); }
-    22.5% { opacity: 0; transform: translateY(-18px); }
+    9.5% { opacity: 1; transform: translateY(0); }
+    11.8% { opacity: 0; transform: translateY(-18px); }
     100% { opacity: 0; transform: translateY(-18px); }
   }
 
   .device { animation-name: deviceLife; }
   @keyframes deviceLife {
     0%   { opacity: 0; transform: translateY(56px) scale(0.97); }
-    5.5% { opacity: 1; transform: translateY(0) scale(1); }
-    71%  { opacity: 1; transform: translateY(0) scale(1); }
-    74%  { opacity: 0; transform: translateY(26px) scale(0.97); }
+    5%   { opacity: 1; transform: translateY(0) scale(1); }
+    78.5% { opacity: 1; transform: translateY(0) scale(1); }
+    81.8% { opacity: 0; transform: translateY(26px) scale(0.97); }
     100% { opacity: 0; transform: translateY(26px) scale(0.97); }
   }
 
@@ -94,48 +94,48 @@
   .shot-2 { animation-name: shotB; }
   .shot-3 { animation-name: shotC; }
   @keyframes shotA {
-    0%, 39.5% { opacity: 1; transform: translateX(0); }
-    41.5%, 100% { opacity: 0; transform: translateX(-14px); }
+    0%, 32.7% { opacity: 1; transform: translateX(0); }
+    34.8%, 100% { opacity: 0; transform: translateX(-14px); }
   }
   @keyframes shotB {
-    0%, 39.5% { opacity: 0; transform: translateX(16px); }
-    41.5%, 55.5% { opacity: 1; transform: translateX(0); }
-    57.5%, 100% { opacity: 0; transform: translateX(-14px); }
+    0%, 34.3% { opacity: 0; transform: translateX(16px); }
+    36.8%, 55.7% { opacity: 1; transform: translateX(0); }
+    57.7%, 100% { opacity: 0; transform: translateX(-14px); }
   }
   @keyframes shotC {
-    0%, 55.5% { opacity: 0; transform: translateX(16px); }
-    57.5%, 71% { opacity: 1; transform: translateX(0); }
-    74%, 100% { opacity: 0; transform: translateX(-14px); }
+    0%, 57.3% { opacity: 0; transform: translateX(16px); }
+    59.8%, 78.5% { opacity: 1; transform: translateX(0); }
+    80.8%, 100% { opacity: 0; transform: translateX(-14px); }
   }
 
   .cap-1 { animation-name: capA; }
   .cap-2 { animation-name: capB; }
   .cap-3 { animation-name: capC; }
   @keyframes capA {
-    0%, 22.5% { opacity: 0; transform: translateY(18px); }
-    25.5%, 38% { opacity: 1; transform: translateY(0); }
-    40.5%, 100% { opacity: 0; transform: translateY(-12px); }
+    0%, 11.4% { opacity: 0; transform: translateY(18px); }
+    13.9%, 32.7% { opacity: 1; transform: translateY(0); }
+    34.8%, 100% { opacity: 0; transform: translateY(-12px); }
   }
   @keyframes capB {
-    0%, 40.5% { opacity: 0; transform: translateY(18px); }
-    43.5%, 54% { opacity: 1; transform: translateY(0); }
-    56.5%, 100% { opacity: 0; transform: translateY(-12px); }
+    0%, 34.3% { opacity: 0; transform: translateY(18px); }
+    36.8%, 55.7% { opacity: 1; transform: translateY(0); }
+    57.7%, 100% { opacity: 0; transform: translateY(-12px); }
   }
   @keyframes capC {
-    0%, 56.5% { opacity: 0; transform: translateY(18px); }
-    59.5%, 69.5% { opacity: 1; transform: translateY(0); }
-    72.5%, 100% { opacity: 0; transform: translateY(-12px); }
+    0%, 57.3% { opacity: 0; transform: translateY(18px); }
+    59.8%, 78.5% { opacity: 1; transform: translateY(0); }
+    80.8%, 100% { opacity: 0; transform: translateY(-12px); }
   }
 
   .end .end-anim { animation-name: endLife; }
   @keyframes endLife {
-    0%, 72.5% { opacity: 0; transform: translateY(22px); }
-    76.5%, 100% { opacity: 1; transform: translateY(0); }
+    0%, 81.4% { opacity: 0; transform: translateY(22px); }
+    84.5%, 100% { opacity: 1; transform: translateY(0); }
   }
   .end .qr-pop { animation-name: qrPop; }
   @keyframes qrPop {
-    0%, 76% { opacity: 0; transform: translateY(18px) scale(0.96); }
-    80.5%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+    0%, 81.8% { opacity: 0; transform: translateY(18px) scale(0.96); }
+    85%, 100% { opacity: 1; transform: translateY(0) scale(1); }
   }
 
   /* ============ 9:16 (1080 x 1920) ============ */
@@ -270,8 +270,8 @@
   var params = new URLSearchParams(location.search);
   var formato = params.get('formato') || '9x16';
   if (['9x16', '16x9', '1x1'].indexOf(formato) === -1) formato = '9x16';
-  var duracion = parseFloat(params.get('duracion') || '12');
-  if (!(duracion > 4)) duracion = 12;
+  var duracion = parseFloat(params.get('duracion') || '22');
+  if (!(duracion > 4)) duracion = 22;
 
   document.body.className = 'f-' + formato;
   document.documentElement.style.setProperty('--dur', duracion + 's');

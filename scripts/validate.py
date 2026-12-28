@@ -304,8 +304,8 @@ def main() -> int:
     ap.add_argument("--chrome", default=None)
     ap.add_argument("--sin-navegador", action="store_true")
     ap.add_argument("--exigir-navegador", action="store_true")
-    ap.add_argument("--min-dur", type=float, default=11.5)
-    ap.add_argument("--max-dur", type=float, default=12.5)
+    ap.add_argument("--min-dur", type=float, default=21.5)
+    ap.add_argument("--max-dur", type=float, default=22.5)
     args = ap.parse_args()
 
     salida = Path(args.salida).resolve()

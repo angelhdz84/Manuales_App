@@ -34,12 +34,12 @@
     {
       "id": 3,
       "name": "video-vertical-9x16",
-      "prompt": "Genera el video promocional vertical 9:16 para Ruta Clara con los datos y capturas de F:\\REPOSITORIOS GitHUB\\Manuales_App\\demo (datos.json, capturas/, qr-apk.png). Debe durar 12 s, 30 fps, H.264, sin audio, y llevar su póster. Guarda todos los archivos generados en tu carpeta de salida. No modifiques demo/.",
-      "expected_output": "video-9x16.mp4 de 1080x1920, 12 s, 30 fps, H.264/yuv420p, sin audio, y poster.jpg con capturas reales.",
+      "prompt": "Genera el video promocional vertical 9:16 para Ruta Clara con los datos y capturas de F:\\REPOSITORIOS GitHUB\\Manuales_App\\demo (datos.json, capturas/, qr-apk.png). Debe durar 22 s, 30 fps, H.264, sin audio, y llevar su póster. Guarda todos los archivos generados en tu carpeta de salida. No modifiques demo/.",
+      "expected_output": "video-9x16.mp4 de 1080x1920, 22 s, 30 fps, H.264/yuv420p, sin audio, y poster.jpg con capturas reales.",
       "files": ["demo/datos.json", "demo/capturas"],
       "expectations": [
         "Genera video-9x16.mp4 en 1080x1920",
-        "El video dura entre 11.5 y 12.5 s",
+        "El video dura entre 21.5 y 22.5 s",
         "El video usa códec H.264, 30 fps y yuv420p",
         "El video no tiene pista de audio",
         "Genera poster.jpg y poster-9x16.jpg",

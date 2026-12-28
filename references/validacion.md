@@ -31,7 +31,7 @@ Salida: código 0 si no hay fallos, 1 si alguno falla. Escribe `validacion/repor
 
 **Videos (por formato pedido):**
 
-- Existe el MP4; `ffprobe` legible; resolución exacta (1080x1920, 1920x1080 o 1080x1080); códec `h264`; 30 fps; `yuv420p`; duración entre 11.5 y 12.5 s (configurable con `--min-dur` y `--max-dur`).
+- Existe el MP4; `ffprobe` legible; resolución exacta (1080x1920, 1920x1080 o 1080x1080); códec `h264`; 30 fps; `yuv420p`; duración entre 21.5 y 22.5 s (configurable con `--min-dur` y `--max-dur`).
 - Si hay pista de audio, debe ser `aac`; si no, se registra como "sin pista de audio (por defecto)".
 - Existe `poster-<formato>.jpg` y `poster.jpg`.
 

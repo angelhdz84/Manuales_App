@@ -1,6 +1,6 @@
 ---
 name: manual-app-comercial
-description: Convierte el repositorio de una app en un paquete comercial offline listo para vender. Genera ficha-cliente.html y kit-comercial.html (HTML monolítico sin JS ni recursos externos), QR que apunta directo al APK en HTTPS, video en 9:16, 16:9 y/o 1:1 (30 fps, H.264, 12 s, sin audio por defecto), póster, capturas reales y una carpeta validacion/ con evidencia. Usar cuando el usuario pida un manual comercial, ficha de cliente, kit de ventas, brochure, dossier, demo o video promocional a partir de una app o su repo; también cuando pida QR de descarga de APK o material de venta para una app Android.
+description: Convierte el repositorio de una app en un paquete comercial offline listo para vender. Genera ficha-cliente.html y kit-comercial.html (HTML monolítico sin JS ni recursos externos), QR que apunta directo al APK en HTTPS, video en 9:16, 16:9 y/o 1:1 (30 fps, H.264, 22 s por defecto, sin audio salvo --audio con licencia), póster, capturas reales y una carpeta validacion/ con evidencia. Usar cuando el usuario pida un manual comercial, ficha de cliente, kit de ventas, brochure, dossier, demo o video promocional a partir de una app o su repo; también cuando pida QR de descarga de APK o material de venta para una app Android.
 ---
 
 # Manual comercial de app
@@ -14,8 +14,8 @@ Convierte un repo de app en material de venta verificable. El repo se lee en sol
 | `ficha-cliente.html` | Documento para el cliente: propuesta, funciones con capturas, cómo funciona, precio, QR/descarga y contacto. |
 | `kit-comercial.html` | Documento interno: posicionamiento, público, beneficios, guion de demo, objeciones, textos listos, FAQ y verificación del APK. |
 | `qr-apk.png` | QR que apunta exactamente a la URL HTTPS del APK. Validado con descarga real, `Content-Type`, tamaño, manifiesto y SHA-256. |
-| `video-9x16.mp4`, `video-16x9.mp4`, `video-1x1.mp4` | Videos de ~12 s, 30 fps, H.264/yuv420p, timbre distinto por formato. Solo los formatos pedidos. |
-| `poster.jpg` y `poster-<formato>.jpg` | Miniatura del video (fotograma estable a los 4,6 s, con caption visible). `poster.jpg` copia el del primer formato. |
+| `video-9x16.mp4`, `video-16x9.mp4`, `video-1x1.mp4` | Videos de ~22 s (ajustable con `--duracion`), 30 fps, H.264/yuv420p, timbre distinto por formato. Solo los formatos pedidos. |
+| `poster.jpg` y `poster-<formato>.jpg` | Miniatura del video (fotograma estable de la segunda captura al 47 % de la duración, con caption visible). `poster.jpg` copia el del primer formato. |
 | `capturas/` | Capturas reales de la app, en PNG. |
 | `datos.json` | Fuente única de verdad: identidad, comercial, capturas, APK, PC opcional, contacto (incluye WhatsApp) y marca. |
 | `validacion/` | `reporte.md`, `resultado.json`, `qr-apk.json`, `pendientes.json`, `qa/` con capturas a 1440, 768 y 320 px y `video-fuente.html`. |
@@ -46,7 +46,7 @@ python scripts/make_manual.py --datos APP/datos.json --capturas APP/capturas \
   --qr APP/qr-apk.png --salida APP --strict
 
 python scripts/make_video.py --datos APP/datos.json --capturas APP/capturas \
-  --qr APP/qr-apk.png --salida APP --formatos all --duracion 12
+  --qr APP/qr-apk.png --salida APP --formatos all --duracion 22
 
 python scripts/validate.py --datos APP/datos.json --salida APP --formatos all \
   --ffprobe "ruta/a/ffprobe" --chrome "ruta/a/chrome"
@@ -74,7 +74,7 @@ python scripts/validate.py --datos APP/datos.json --salida APP --formatos all \
 - `references/copy-comercial.md`: posicionamiento, beneficios, objeciones y textos; uso de la skill `positioning`.
 - `references/diseno-offline.md`: sistema visual, tokens, componentes, accesibilidad e impresión.
 - `references/captura-playwright.md`: flujo con Playwright MCP, plan de respaldo y verificación funcional.
-- `references/video-formatos.md`: línea de tiempo de 12 s, formatos, ffmpeg, póster y audio con licencia.
+- `references/video-formatos.md`: línea de tiempo de 22 s, formatos, ffmpeg, póster y audio con licencia.
 - `references/qr-apk.md`: validación del APK y del QR, errores frecuentes.
 - `references/validacion.md`: qué comprueba `validate.py`, evals con `skill-creator` y empaquetado.
 - `references/skills-recomendadas.md`: skills de diseño y posicionamiento usadas como referencia.
@@ -83,6 +83,6 @@ python scripts/validate.py --datos APP/datos.json --salida APP --formatos all \
 ## Plantillas y activos
 
 - `assets/plantilla/base.css`: hoja de estilos completa que `make_manual.py` incrusta en ambos HTML.
-- `assets/plantilla/video.html`: escena animada de 12 s con variantes 9:16, 16:9 y 1:1 controladas por `?formato=`.
+- `assets/plantilla/video.html`: escena animada de 22 s con variantes 9:16, 16:9 y 1:1 controladas por `?formato=` y `?duracion=`.
 - `assets/plantilla/datos.ejemplo.json`: `datos.json` mínimo comentado con todos los campos.
 - `scripts/_vendor/qr/`: `jsQR` y `pngjs` embebidos (con licencias) para decodificar el QR sin dependencias externas.
