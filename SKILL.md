@@ -70,6 +70,8 @@ python scripts/validate.py --datos APP/datos.json --salida APP --formatos all \
 
 ## Referencias
 
+- `AGENTS.md`: reglas de mantenimiento, flujo de sincronización y trampas conocidas.
+- `SPEC.md`: especificación funcional, línea de tiempo del video y criterios de aceptación.
 - `references/ingesta-repo.md`: qué leer del repo, schema de `datos.json`, entorno y permisos.
 - `references/copy-comercial.md`: posicionamiento, beneficios, objeciones y textos; uso de la skill `positioning`.
 - `references/diseno-offline.md`: sistema visual, tokens, componentes, accesibilidad e impresión.

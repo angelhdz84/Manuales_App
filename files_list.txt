@@ -1,4 +1,5 @@
-﻿assets/plantilla/base.css
+﻿AGENTS.md
+assets/plantilla/base.css
 assets/plantilla/datos.ejemplo.json
 assets/plantilla/video.html
 evals/evals.json
@@ -8,6 +9,7 @@ evals/files/barberia-norte-repo/CHANGELOG.md
 evals/files/barberia-norte-repo/docs/negocio.md
 evals/files/barberia-norte-repo/package.json
 evals/files/barberia-norte-repo/README.md
+files_list.txt
 references/captura-playwright.md
 references/copy-comercial.md
 references/diseno-offline.md
@@ -51,3 +53,4 @@ scripts/make_video.py
 scripts/qr_decode.mjs
 scripts/validate.py
 SKILL.md
+SPEC.md
